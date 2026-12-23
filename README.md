@@ -1,41 +1,18 @@
-### OrderFlow
+# OrderFlow – Restaurant Order & Inventory Management (ERPNext)
 
-OrderFlow
+Application ERPNext / Frappe dédiée à la gestion des commandes, du menu, des clients, de la facturation et des stocks d'un restaurant, avec déduction automatique des ingrédients après confirmation de commande.
 
-### Installation
+## Fonctionnalités principales
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- **Gestion du menu** : plats, catégories, prix, disponibilité et fiches recettes.
+- **Gestion des commandes** : prise de commande (`Dine-in`, `Takeaway`, `Delivery`) et suivi des statuts.
+- **Gestion des clients** : fiches clients et historique des commandes.
+- **Gestion des ingrédients** : matières premières, unités de mesure et seuils d'alerte.
+- **Suivi des stocks** : entrepôts (`Cuisine`, `Réserve`, `Bar`), entrées/ajustements et alertes de rupture.
+- **Gestion des factures** : génération de `Sales Invoice`, encaissement et impression ticket/PDF.
+- **Dashboard des ventes** : indicateurs clés, graphiques et rapports de consommation.
+- **Custom Feature** : déduction automatique du stock des ingrédients à la confirmation d'une commande (et restitution en cas d'annulation).
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app orderflow
-```
+## Documentation
 
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/orderflow
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### CI
-
-This app can use GitHub Actions for CI. The following workflows are configured:
-
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
-
-
-### License
-
-mit
+Consulter le cahier des charges complet et la répartition des tâches dans [CAHIER_DES_CHARGES.md](./CAHIER_DES_CHARGES.md).
