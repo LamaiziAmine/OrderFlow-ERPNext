@@ -1,0 +1,21 @@
+{
+ "based_on": "creation",
+ "chart_name": "Évolution des ventes",
+ "chart_type": "Sum",
+ "creation": "2026-12-24 00:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Restaurant Order",
+ "filters_json": "[[\"Restaurant Order\",\"docstatus\",\"=\",\"1\",false]]",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "OrderFlow",
+ "name": "Évolution des ventes",
+ "number_of_groups": 0,
+ "owner": "Administrator",
+ "time_interval": "Daily",
+ "timeseries": 1,
+ "timespan": "Last Month",
+ "type": "Line",
+ "value_based_on": "grand_total"
+}

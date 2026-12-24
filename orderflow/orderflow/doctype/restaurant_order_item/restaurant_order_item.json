@@ -9,7 +9,8 @@
   "item_code",
   "qty",
   "rate",
-  "amount"
+  "amount",
+  "notes"
  ],
  "fields": [
   {
@@ -41,6 +42,12 @@
    "in_list_view": 1,
    "label": "Montant",
    "read_only": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Remarques cuisine"
   }
  ],
  "grid_page_length": 50,
