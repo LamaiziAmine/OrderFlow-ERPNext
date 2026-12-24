@@ -1,4 +1,4 @@
-# OrderFlow – Restaurant Order & Inventory Management (ERPNext) test by ayoub
+# OrderFlow – Restaurant Order & Inventory Management (ERPNext)
 
 Application ERPNext / Frappe dédiée à la gestion des commandes, du menu, des clients, de la facturation et des stocks d'un restaurant, avec déduction automatique des ingrédients après confirmation de commande.
 
