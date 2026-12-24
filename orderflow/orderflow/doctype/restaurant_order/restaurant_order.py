@@ -21,6 +21,8 @@ class RestaurantOrder(Document):
             row.amount = flt(row.qty) * flt(row.rate)
             total += row.amount
         self.total_amount = total
+        self.tax_amount = flt(total * 0.10, 2)
+        self.grand_total = flt(total + self.tax_amount, 2)
 
     def on_submit(self):
         self.db_set("status", "Confirmed")
@@ -133,3 +135,68 @@ class RestaurantOrder(Document):
                 title="Alerte Stock Bas",
                 indicator="orange",
             )
+
+
+@frappe.whitelist() 
+def update_order_status(order_name, new_status): 
+    """Transition a submitted Restaurant Order through kitchen/serving statuses.""" 
+    allowed_transitions = { 
+      "Confirmed": ["In Preparation"],  
+      "In Preparation": ["Ready"], 
+      "Ready": ["Served"], 
+    }
+    doc = frappe.get_doc("Restaurant Order", order_name) 
+    if doc.docstatus != 1: 
+      frappe.throw("La commande doit être confirmée (soumise) avant de changer son statut.")
+
+    allowed = allowed_transitions.get(doc.status, [])
+    if new_status not in allowed:
+      frappe.throw(f"Transition invalide de '{doc.status}' vers '{new_status}'.")
+
+    doc.db_set("status", new_status)
+    return new_status
+
+@frappe.whitelist()
+def make_sales_invoice(order_name):
+    """Create a Sales Invoice from a submitted Restaurant Order (one-click billing)."""
+    order = frappe.get_doc("Restaurant Order", order_name)
+    if order.docstatus != 1:
+        frappe.throw("La commande doit être confirmée avant de générer une facture.")
+    if not order.customer:
+        frappe.throw("Veuillez sélectionner un client sur la commande avant de facturer.")
+    if order.sales_invoice and frappe.db.exists("Sales Invoice", order.sales_invoice):
+        return order.sales_invoice
+
+    company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value(
+        "Global Defaults", "default_company"
+    )
+
+    si = frappe.new_doc("Sales Invoice")
+    si.customer = order.customer
+    si.company = company
+    si.remarks = f"Facture générée depuis la commande {order.name}"
+
+    for row in order.items:
+        si.append(
+            "items",
+            {
+                "item_code": row.item_code,
+                "qty": row.qty,
+                "rate": row.rate,
+            },
+        )
+
+    default_tax_template = frappe.db.get_value(
+        "Sales Taxes and Charges Template",
+        {"company": company, "is_default": 1, "disabled": 0},
+        "name",
+    )
+    if default_tax_template:
+        si.taxes_and_charges = default_tax_template
+
+    si.set_missing_values()
+    si.calculate_taxes_and_totals()
+    si.insert(ignore_permissions=True)
+
+    order.db_set("sales_invoice", si.name)
+    return si.name

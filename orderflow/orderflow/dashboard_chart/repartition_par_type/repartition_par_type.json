@@ -1,0 +1,19 @@
+{
+ "chart_name": "Répartition par type de commande",
+ "chart_type": "Group By",
+ "creation": "2026-12-24 00:15:00.000000",
+ "docstatus": 0,
+ "doctype": "Dashboard Chart",
+ "document_type": "Restaurant Order",
+ "filters_json": "[[\"Restaurant Order\",\"docstatus\",\"=\",\"1\",false]]",
+ "group_by_based_on": "order_type",
+ "group_by_type": "Count",
+ "is_public": 1,
+ "is_standard": 1,
+ "module": "OrderFlow",
+ "name": "Répartition par type de commande",
+ "number_of_groups": 5,
+ "owner": "Administrator",
+ "timeseries": 0,
+ "type": "Donut"
+}

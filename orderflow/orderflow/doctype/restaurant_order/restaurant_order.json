@@ -14,7 +14,10 @@
   "status",
   "items",
   "total_amount",
+  "tax_amount",
+  "grand_total",
   "stock_entry",
+  "sales_invoice",
   "amended_from"
  ],
  "fields": [
@@ -28,9 +31,7 @@
    "in_list_view": 1,
    "label": "Client",
    "no_copy": 1,
-   "options": "Customer",
-   "print_hide": 1,
-   "read_only": 1
+   "options": "Customer"
   },
   {
    "default": "Dine-in",
@@ -73,10 +74,31 @@
    "read_only": 1
   },
   {
+   "fieldname": "tax_amount",
+   "fieldtype": "Currency",
+   "label": "TVA (10%)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total TTC",
+   "read_only": 1
+  },
+  {
    "fieldname": "stock_entry",
    "fieldtype": "Link",
    "label": "\u00c9criture de stock",
    "options": "Stock Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Facture",
+   "no_copy": 1,
+   "options":"Sales Invoice",
    "read_only": 1
   },
   {
@@ -112,6 +134,35 @@
    "role": "System Manager",
    "share": 1,
    "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Gérant",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Serveur",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Cuisinier",
    "write": 1
   }
  ],
